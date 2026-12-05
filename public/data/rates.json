@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": null,
+  "dataMode": "awaiting-connection",
+  "request": {
+    "origin": "IDJKT",
+    "originName": "Jakarta / Tanjung Priok",
+    "destination": "DEHAM",
+    "destinationName": "Hamburg",
+    "receiptTerm": "CY",
+    "deliveryTerm": "CY",
+    "equipment": "40HC",
+    "cargoType": "DR",
+    "units": 1,
+    "weightKg": 15000,
+    "commodity": "Mesin baru non-DG",
+    "commodityCode": "8479",
+    "etd": "2026-12-05",
+    "validUntil": "2026-12-31"
+  },
+  "carriers": [
+    {
+      "id": "maersk",
+      "name": "Maersk",
+      "product": "SPOT Offers",
+      "connection": "not-connected",
+      "status": "Koneksi API belum tersedia",
+      "offer": null
+    },
+    {
+      "id": "one",
+      "name": "ONE",
+      "product": "Contract Rate + Schedule",
+      "connection": "awaiting-credentials",
+      "status": "Menunggu kredensial dan persetujuan API produksi",
+      "offer": null
+    },
+    {
+      "id": "cma-cgm",
+      "name": "CMA CGM",
+      "product": "SpotOn",
+      "connection": "not-connected",
+      "status": "Koneksi API belum tersedia",
+      "offer": null
+    },
+    {
+      "id": "evergreen",
+      "name": "Evergreen",
+      "product": "GreenX",
+      "connection": "not-connected",
+      "status": "Koneksi API belum tersedia",
+      "offer": null
+    },
+    {
+      "id": "hapag-lloyd",
+      "name": "Hapag-Lloyd",
+      "product": "Offers API",
+      "connection": "not-connected",
+      "status": "Koneksi API belum tersedia",
+      "offer": null
+    },
+    {
+      "id": "msc",
+      "name": "MSC",
+      "product": "myMSC Instant Quote",
+      "connection": "not-connected",
+      "status": "Koneksi API belum tersedia",
+      "offer": null
+    },
+    {
+      "id": "oocl",
+      "name": "OOCL",
+      "product": "FreightSmart E-Spot / E-Quote",
+      "connection": "not-connected",
+      "status": "Koneksi API belum tersedia",
+      "offer": null
+    }
+  ],
+  "notes": [
+    "Harga hanya berasal dari respons API produksi yang berhasil; tidak ada harga contoh.",
+    "Tanda — berarti data belum tersedia, bukan nol.",
+    "Tarif kontrak ONE berbeda dari ONE QUOTE spot dan tidak menjamin space/equipment.",
+    "Komponen biaya perlu diperiksa berdasarkan mata uang, basis, freight term, dan status inklusi.",
+    "Hak akses akun portal tidak otomatis memberikan hak akses API produksi."
+  ]
+}

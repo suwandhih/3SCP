@@ -1,0 +1,44 @@
+name: Update carrier rates
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: carrier-rates
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch and normalize carrier data
+        env:
+          ONE_CLIENT_ID: ${{ secrets.ONE_CLIENT_ID }}
+          ONE_CLIENT_SECRET: ${{ secrets.ONE_CLIENT_SECRET }}
+          ONE_API_KEY: ${{ secrets.ONE_API_KEY }}
+          ONE_USER_GROUP: ${{ secrets.ONE_USER_GROUP }}
+          ONE_CONTRACT_NUMBER: ${{ vars.ONE_CONTRACT_NUMBER }}
+          ONE_NAMED_ACCOUNT: ${{ vars.ONE_NAMED_ACCOUNT }}
+          ONE_AMENDMENT: ${{ vars.ONE_AMENDMENT }}
+          ONE_API_BASE_URL: ${{ vars.ONE_API_BASE_URL }}
+        run: node scripts/build-data.js
+      - name: Commit verified JSON
+        run: |
+          if git diff --quiet -- public/data/rates.json; then
+            echo "Tidak ada perubahan JSON."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/rates.json
+          git commit -m "Update carrier rate data"
+          git push

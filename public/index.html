@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Preview perbandingan freight tujuh carrier dari data API terverifikasi.">
+  <title>3SCP · Perbandingan Rate Ekspor</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell">
+      <div class="brand"><div class="brand-mark" aria-hidden="true">3S</div><div><p class="eyebrow">Freight forwarding</p><h1>3SCP Rate Comparison</h1></div></div>
+      <div class="top-actions"><button id="refreshData" class="button secondary" type="button">Muat ulang JSON</button><button id="downloadReport" class="button" type="button">Unduh laporan</button></div>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="requestTitle">
+      <div><p class="eyebrow">Jakarta → Hamburg · Ekspor ocean freight</p><h2 id="requestTitle">Memuat permintaan…</h2><p id="requestMeta"></p><p id="requestDates" class="request-dates"></p></div>
+      <div class="mode-wrap"><span id="dataMode" class="mode neutral">MEMUAT</span><p id="generatedAt">Menunggu data JSON</p><p id="connectionSummary"></p></div>
+    </section>
+    <div class="notice" role="note"><strong>Preview tanpa harga contoh.</strong><span>Harga hanya muncul setelah API produksi berhasil. Tanda — berarti belum tersedia, bukan nol. Hak akses portal tidak otomatis berarti akses API.</span></div>
+    <p id="fatalError" class="error" role="alert" hidden></p>
+
+    <section aria-labelledby="carrierHeading">
+      <div class="section-head"><div><h2 id="carrierHeading">Tujuh carrier</h2><p>Pilih carrier untuk melihat rincian. Status koneksi bukan jaminan tersedianya penawaran.</p></div></div>
+      <div id="carrierGrid" class="carrier-grid"></div>
+    </section>
+
+    <nav class="tabs" aria-label="Tampilan laporan" role="tablist">
+      <button class="tab active" data-view="comparison" role="tab" aria-selected="true" aria-controls="comparisonPanel">Perbandingan</button>
+      <button class="tab" data-view="charges" role="tab" aria-selected="false" aria-controls="chargesPanel">Rincian Biaya</button>
+      <button class="tab" data-view="freeTime" role="tab" aria-selected="false" aria-controls="freeTimePanel">Free Time</button>
+      <button class="tab" data-view="notes" role="tab" aria-selected="false" aria-controls="notesPanel">Catatan</button>
+    </nav>
+
+    <section id="comparisonPanel" role="tabpanel" aria-label="Perbandingan carrier">
+      <div class="section-head"><div><h2>Perbandingan penawaran</h2><p>Basic freight ditampilkan terpisah dari biaya origin. Komponen lain tersedia pada Rincian Biaya.</p></div></div>
+      <section class="panel" aria-labelledby="detailTitle">
+        <div class="detail-header"><div><h3 id="detailTitle">Carrier</h3><p id="detailProduct"></p></div><span id="detailStatus" class="status neutral">Memuat</span></div>
+        <dl class="detail-grid">
+          <div class="detail-item"><dt>Referensi</dt><dd id="detailReference">—</dd></div>
+          <div class="detail-item"><dt>Berlaku sampai</dt><dd id="detailValidity">—</dd></div>
+          <div class="detail-item"><dt>Status pemeriksaan</dt><dd id="detailVerification">—</dd></div>
+          <div class="detail-item"><dt>Komoditas</dt><dd id="detailCommodity">—</dd></div>
+          <div class="detail-item wide"><dt>Sailing / transit / via</dt><dd id="detailSchedule">—</dd></div>
+          <div class="detail-item wide"><dt>Vessel / voyage</dt><dd id="detailVessels">—</dd></div>
+          <div class="detail-item wide"><dt>Cut-off</dt><dd id="detailCutoffs">—</dd></div>
+          <div class="detail-item wide"><dt>Catatan penawaran</dt><dd id="detailNote">—</dd></div>
+        </dl>
+      </section>
+      <div class="section-head"><div><h3>Ringkasan seluruh carrier</h3><p>Nilai origin hanya menjumlahkan komponen yang telah diklasifikasikan dan belum inklusif.</p></div></div>
+      <div class="panel table-scroll"><table><thead><tr><th>Carrier</th><th>Produk</th><th>ETD</th><th>Transit</th><th>Via</th><th>Basic freight</th><th>Origin USD</th><th>Origin IDR</th><th>Validitas</th><th>Status</th></tr></thead><tbody id="comparisonBody"></tbody></table></div>
+    </section>
+
+    <section id="chargesPanel" role="tabpanel" aria-label="Rincian biaya" hidden>
+      <div class="section-head"><div><h2 id="chargesTitle">Rincian biaya</h2><p>Satu baris per komponen. Mata uang, basis, dan status inklusi dipertahankan dari sumber.</p></div></div>
+      <p id="chargesEmpty" class="panel empty">Belum ada komponen biaya dari API untuk carrier ini.</p>
+      <div id="chargesTable" class="panel table-scroll" hidden><table><thead><tr><th>Kategori</th><th>Komponen</th><th>Basis</th><th>Mata uang</th><th>Jumlah</th><th>Inklusi</th><th>Term</th></tr></thead><tbody id="chargesBody"></tbody></table></div>
+    </section>
+
+    <section id="freeTimePanel" role="tabpanel" aria-label="Free time" hidden>
+      <div class="section-head"><div><h2 id="freeTimeTitle">Free time</h2><p>DEM/DET, hari kalender/kerja, dan sumber ketentuan ditampilkan terpisah.</p></div></div>
+      <p id="freeTimeEmpty" class="panel empty">Belum ada data free time dari API untuk carrier ini.</p>
+      <div id="freeTimeTable" class="panel table-scroll" hidden><table><thead><tr><th>Lokasi</th><th>Jenis</th><th>Hari</th><th>Basis hari</th><th>Sumber</th><th>Setelah free time</th><th>Masa berlaku</th></tr></thead><tbody id="freeTimeBody"></tbody></table></div>
+    </section>
+
+    <section id="notesPanel" role="tabpanel" aria-label="Catatan dan asumsi" hidden>
+      <div class="section-head"><div><h2 id="notesTitle">Catatan</h2><p>Asumsi, batas data, dan status verifikasi.</p></div></div>
+      <div class="panel"><ul id="carrierNotes" class="notes"></ul></div>
+    </section>
+
+    <footer class="footer"><p>3SCP · Data mengalir dari API → JSON → HTML.</p><p>Konfirmasi ulang harga, validitas, sailing, dan ketersediaan sebelum booking.</p></footer>
+  </main>
+</body>
+</html>

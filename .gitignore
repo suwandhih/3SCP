@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+~$*
+.DS_Store
+Thumbs.db
+
+# Local credentials and commercial source documents must not be published.
+3 SPC.txt
+*.xlsx
+legacy/
+rencanakerja.md

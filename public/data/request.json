@@ -1,0 +1,16 @@
+{
+  "origin": "IDJKT",
+  "originName": "Jakarta / Tanjung Priok",
+  "destination": "DEHAM",
+  "destinationName": "Hamburg",
+  "receiptTerm": "CY",
+  "deliveryTerm": "CY",
+  "equipment": "40HC",
+  "cargoType": "DR",
+  "units": 1,
+  "weightKg": 15000,
+  "commodity": "Mesin baru non-DG",
+  "commodityCode": "8479",
+  "etd": "2026-12-05",
+  "validUntil": "2026-12-31"
+}
